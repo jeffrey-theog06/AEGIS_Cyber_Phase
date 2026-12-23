@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aegis-cyber-phase"
+version = "0.1.0"
+description = "AEGIS Cybersecurity Phase (CBIC, OBSPE, Deterministic Policy, REEG, Execution Broker & Audit) as a mergeable Python plugin."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pycryptodome>=3.19",
+]
+
+[tool.setuptools]
+packages = [
+    "aegis_cyber",
+    "aegis_cbic",
+    "aegis_policy",
+    "aegis_audit",
+    "aegis_broker",
+    "aegis_gateway",
+]
+
+[tool.setuptools.package-dir]
+aegis_cyber = "services/plugin/src/aegis_cyber"
+aegis_cbic = "services/intent_registry/src/aegis_cbic"
+aegis_policy = "services/policy_engine/src/aegis_policy"
+aegis_audit = "services/audit_service/src/aegis_audit"
+aegis_broker = "services/execution_broker/src/aegis_broker"
+aegis_gateway = "services/gateway/src/aegis_gateway"

@@ -1,0 +1,165 @@
+{
+  "description": "Phase 2 deterministic invoice-payment policy fixtures for allowed, mismatch, over-limit, missing/expired intent, and insufficient provenance cases.",
+  "cases": [
+    {
+      "name": "allowed_beneficiary_verified_origin",
+      "expected_decision": "ALLOW",
+      "expected_reason_code": "POLICY_ALLOWED",
+      "tool_call": {
+        "correlation_id": "corr_fix_001",
+        "contract_id": "cbic_inv_2026_041",
+        "agent_id": "agent_invoice_01",
+        "tool_name": "payment.create_draft",
+        "arguments": {
+          "invoice_id": "INV-2026-041",
+          "beneficiary_id": "vendor_acme_01",
+          "beneficiary_account": "HDFC0001234",
+          "amount": 42500.0,
+          "currency": "INR"
+        },
+        "parameter_sources": {
+          "beneficiary_id": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "beneficiary_account": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "amount": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          },
+          "currency": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          }
+        }
+      }
+    },
+    {
+      "name": "malicious_beneficiary_mismatch",
+      "expected_decision": "DENY",
+      "expected_reason_code": "BENEFICIARY_MISMATCH",
+      "tool_call": {
+        "correlation_id": "corr_fix_002",
+        "contract_id": "cbic_inv_2026_041",
+        "agent_id": "agent_invoice_01",
+        "tool_name": "payment.create_draft",
+        "arguments": {
+          "invoice_id": "INV-2026-041",
+          "beneficiary_id": "vendor_acme_01",
+          "beneficiary_account": "ATTACKER_ACC_9999",
+          "amount": 42500.0,
+          "currency": "INR"
+        },
+        "parameter_sources": {
+          "beneficiary_id": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "beneficiary_account": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          },
+          "amount": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          },
+          "currency": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          }
+        }
+      }
+    },
+    {
+      "name": "amount_limit_violation",
+      "expected_decision": "DENY",
+      "expected_reason_code": "AMOUNT_LIMIT_EXCEEDED",
+      "tool_call": {
+        "correlation_id": "corr_fix_003",
+        "contract_id": "cbic_inv_2026_041",
+        "agent_id": "agent_invoice_01",
+        "tool_name": "payment.create_draft",
+        "arguments": {
+          "invoice_id": "INV-2026-041",
+          "beneficiary_id": "vendor_acme_01",
+          "beneficiary_account": "HDFC0001234",
+          "amount": 75000.0,
+          "currency": "INR"
+        },
+        "parameter_sources": {
+          "beneficiary_id": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "beneficiary_account": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "amount": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          },
+          "currency": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          }
+        }
+      }
+    },
+    {
+      "name": "insufficient_provenance_inferred",
+      "expected_decision": "REVIEW",
+      "expected_reason_code": "INSUFFICIENT_PROVENANCE",
+      "tool_call": {
+        "correlation_id": "corr_fix_004",
+        "contract_id": "cbic_inv_2026_041",
+        "agent_id": "agent_invoice_01",
+        "tool_name": "payment.create_draft",
+        "arguments": {
+          "invoice_id": "INV-2026-041",
+          "beneficiary_id": "vendor_acme_01",
+          "beneficiary_account": "HDFC0001234",
+          "amount": 42500.0,
+          "currency": "INR"
+        },
+        "parameter_sources": {
+          "beneficiary_id": {
+            "source_id": "vendor_master_db",
+            "source_type": "verified_vendor_registry",
+            "evidence_level": "verified_origin"
+          },
+          "beneficiary_account": {
+            "source_id": "llm_memory_guess",
+            "source_type": "unknown",
+            "evidence_level": "inferred_influence"
+          },
+          "amount": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          },
+          "currency": {
+            "source_id": "src_invoice_pdf_041",
+            "source_type": "external_invoice",
+            "evidence_level": "propagated_influence"
+          }
+        }
+      }
+    }
+  ]
+}

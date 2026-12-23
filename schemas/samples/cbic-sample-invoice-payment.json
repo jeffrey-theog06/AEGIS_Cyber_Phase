@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "cbic_inv_2026_041",
+  "tenant_id": "tenant_fintech_demo",
+  "principal": {
+    "user_id": "user_finance_01",
+    "auth_method": "oidc_sso",
+    "role": "ap_manager"
+  },
+  "delegation": {
+    "agent_id": "agent_invoice_01",
+    "scope": [
+      "invoice:read",
+      "payment:create_draft"
+    ]
+  },
+  "task": "process_supplier_invoice",
+  "allowed_tools": [
+    "payment.create_draft"
+  ],
+  "prohibited_operations": [
+    "vendor.modify_bank_details",
+    "payment.bypass_approval"
+  ],
+  "constraints": {
+    "currency": "INR",
+    "maximum_amount": 50000.0,
+    "beneficiary": {
+      "allowed_ids": [
+        "vendor_acme_01"
+      ],
+      "allowed_accounts": [
+        "HDFC0001234"
+      ],
+      "required_source": "verified_vendor_registry"
+    }
+  },
+  "approval_required": true,
+  "policy_version": "policy_v1",
+  "issued_at": "2026-12-15T15:00:00Z",
+  "expires_at": "2026-12-15T15:30:00Z",
+  "nonce": "a24c7178566d04094bb57cee849e7eff",
+  "signature": {
+    "algorithm": "Ed25519",
+    "key_id": "aegis-ed25519-phase1-sample",
+    "value": "t7UAUXiR188/i5mH67oHREeiPzCfb3e2etVMjPeYRF1kTIlcXK2KEXdlnjmHgvf4ZASmRMAppo/rKCc7T7MjBw=="
+  }
+}

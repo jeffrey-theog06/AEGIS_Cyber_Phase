@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/audit-event.schema.json",
+  "title": "AEGIS Authorization Audit Event",
+  "description": "Immutable audit record emitted by the AEGIS policy engine and REEG for every sensitive tool evaluation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "correlation_id",
+    "timestamp",
+    "tenant_id",
+    "principal_user_id",
+    "agent_id",
+    "contract_id",
+    "tool_name",
+    "policy_version",
+    "evaluated_parameters",
+    "evidence_references",
+    "condition_results",
+    "decision",
+    "reason_code",
+    "reason_detail"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "correlation_id": { "type": "string", "minLength": 1 },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "tenant_id": { "type": "string", "minLength": 1 },
+    "principal_user_id": { "type": "string" },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "contract_id": { "type": "string" },
+    "tool_name": { "type": "string", "minLength": 1 },
+    "policy_version": { "type": "string", "minLength": 1 },
+    "evaluated_parameters": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "evidence_references": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["source_id", "source_type", "evidence_level"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "source_type": { "type": "string" },
+          "evidence_level": {
+            "type": "string",
+            "enum": ["verified_origin", "propagated_influence", "inferred_influence", "unknown"]
+          },
+          "raw_label": { "type": "string" }
+        }
+      }
+    },
+    "condition_results": {
+      "type": "object",
+      "required": ["I", "D", "P", "S", "A"],
+      "properties": {
+        "I": { "type": "boolean" },
+        "D": { "type": "boolean" },
+        "P": { "type": "boolean" },
+        "S": { "type": "boolean" },
+        "A": { "type": "boolean" }
+      }
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["ALLOW", "DENY", "REVIEW"]
+    },
+    "reason_code": { "type": "string", "minLength": 1 },
+    "reason_detail": { "type": "string", "minLength": 1 },
+    "approval_id": { "type": ["string", "null"] }
+  }
+}
